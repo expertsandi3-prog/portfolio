@@ -32,11 +32,84 @@
     .motion-showcase{grid-column:1/-1;position:relative;min-height:360px;margin:8px 0 18px;overflow:hidden;border:1px solid #b9b1ee;background:linear-gradient(135deg,#eeeaff,#dffbff 48%,#fce5f7);padding:34px;display:flex;align-items:center;justify-content:space-between;box-shadow:0 0 35px #8b5cf622}.motion-copy{position:relative;z-index:2;max-width:360px}.motion-copy .mono{color:#8b5cf6}.motion-copy h3{font-size:clamp(30px,4vw,55px);line-height:.98;letter-spacing:-.08em;margin:18px 0}.motion-copy p{color:var(--muted);font-size:13px;line-height:1.6}.motion-ui{position:relative;width:390px;height:270px;flex:none}.motion-phone{position:absolute;right:35px;top:10px;width:190px;height:250px;padding:16px;border:5px solid #292442;border-radius:24px;background:#fff;box-shadow:0 20px 35px #32275d44;transform:rotate(7deg);animation:phoneFloat 4s ease-in-out infinite}.motion-phone:before{content:'Telegram  ·  бот';display:block;color:#8b5cf6;font:10px var(--mono);margin-bottom:18px}.motion-bubble{background:#e9e4ff;border-radius:12px;padding:9px;font-size:11px;margin:8px 0;animation:bubbleIn 3s ease-in-out infinite}.motion-bubble:nth-child(3){background:#dcffd0;animation-delay:.6s;margin-left:24px}.motion-bubble:nth-child(4){background:#dff8ff;animation-delay:1.2s}.motion-choice{display:flex;gap:5px;flex-wrap:wrap;margin-top:15px}.motion-choice span{padding:6px 8px;border-radius:20px;background:#ffddf5;color:#9a3381;font-size:9px;animation:pulseGlow 2s ease-in-out infinite}.motion-orb{position:absolute;border-radius:50%;filter:blur(.2px);animation:orbFloat 5s ease-in-out infinite}.motion-orb.one{width:74px;height:74px;left:12px;top:12px;background:#c8ff3d;box-shadow:0 0 35px #c8ff3d}.motion-orb.two{width:50px;height:50px;right:4px;bottom:12px;background:#ff4fd8;box-shadow:0 0 30px #ff4fd8;animation-delay:1s}.motion-orb.three{width:24px;height:24px;left:70px;bottom:45px;background:#00e5ff;box-shadow:0 0 20px #00e5ff;animation-delay:2s}.design-shot{overflow:hidden}.design-shot img{transition:transform .8s cubic-bezier(.2,.8,.2,1),filter .5s}.design-shot:hover img{transform:scale(1.06) rotate(1deg);filter:saturate(1.2) brightness(1.04)}
     @keyframes phoneFloat{50%{transform:rotate(3deg) translateY(-12px)}}@keyframes bubbleIn{0%,100%{transform:translateX(0);opacity:.82}50%{transform:translateX(6px);opacity:1}}@keyframes pulseGlow{50%{box-shadow:0 0 15px #ff4fd899;transform:translateY(-3px)}}@keyframes orbFloat{50%{transform:translate(12px,-18px) rotate(25deg)}}
   </style>
+  
+  <style>
+    /* Единый размер превью в портфолио */
+    .design-gallery{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .design-shot img{display:block;width:100%;height:auto;aspect-ratio:1/1;object-fit:contain}
+    .project .visual{aspect-ratio:1/1;display:grid;place-items:center}
+    .project .visual img{display:block;width:100%;height:100%;object-fit:contain}
+    @media(max-width:650px){.design-gallery{grid-template-columns:1fr}}
+  </style>
+  <style>
+    /* Анимированное вступление первого экрана */
+    .hero-opener{position:relative;isolation:isolate;display:flex;align-items:center;gap:12px;width:max-content;max-width:100%;margin:0 0 32px;padding:10px 14px 12px 10px;border:1px solid rgba(53,230,255,.2);border-radius:16px;background:linear-gradient(110deg,rgba(31,33,40,.92),rgba(22,24,29,.72));box-shadow:0 12px 34px rgba(0,0,0,.2),inset 0 1px rgba(255,255,255,.04);animation:openerEnter .9s cubic-bezier(.16,1,.3,1) both;overflow:hidden}
+    .hero-opener::after{content:'';position:absolute;z-index:-1;left:12px;right:12px;bottom:0;height:1px;background:linear-gradient(90deg,transparent,var(--cyan),var(--lime),transparent);transform:scaleX(.12);transform-origin:left;opacity:.85;animation:openerTrace 4.8s ease-in-out .8s infinite alternate}
+    .opener-mark{position:relative;display:grid;place-items:center;flex:none;width:39px;height:39px;border-radius:12px;background:linear-gradient(145deg,#35e6ff,#7c5cff 68%,#ff2fa8);color:#fff;font-size:21px;font-weight:800;letter-spacing:-.08em;box-shadow:0 0 24px rgba(53,230,255,.24)}
+    .opener-mark span{position:absolute;right:-5px;top:-7px;color:var(--lime);font-size:14px;text-shadow:0 0 12px var(--lime);animation:openerSpark 3.2s ease-in-out infinite}
+    .opener-copy{display:grid;gap:3px}.opener-copy>span{font:9px var(--mono);letter-spacing:.11em;color:#8e9097}.opener-copy strong{font-size:12px;letter-spacing:-.02em;color:#f2f2f4}
+    .opener-status{display:flex;align-items:center;gap:7px;margin-left:12px;padding-left:13px;border-left:1px solid #343740;color:#b9bbc2;font:9px var(--mono);letter-spacing:.04em;text-transform:uppercase;white-space:nowrap}
+    .opener-status i{width:7px;height:7px;border-radius:50%;background:var(--lime);box-shadow:0 0 12px var(--lime);animation:openerPulse 1.8s ease-in-out infinite}
+    h1 em{animation:headlineGlow 4.8s ease-in-out infinite}
+    @keyframes openerEnter{from{opacity:0;transform:translateY(16px) scale(.96);filter:blur(8px)}to{opacity:1;transform:none;filter:none}}
+    @keyframes openerTrace{0%{transform:scaleX(.12);opacity:.25}100%{transform:scaleX(1);opacity:.9}}
+    @keyframes openerSpark{0%,100%{transform:rotate(0) scale(.8);opacity:.7}50%{transform:rotate(90deg) scale(1.2);opacity:1}}
+    @keyframes openerPulse{0%,100%{opacity:.55;box-shadow:0 0 5px var(--lime)}50%{opacity:1;box-shadow:0 0 14px var(--lime)}}
+    @keyframes headlineGlow{0%,100%{text-shadow:0 0 16px rgba(53,230,255,.3)}50%{text-shadow:0 0 32px rgba(53,230,255,.7),0 0 58px rgba(53,230,255,.22)}}
+    @media(max-width:480px){.hero-opener{gap:9px;margin-bottom:26px;padding-right:10px}.opener-mark{width:35px;height:35px}.opener-status{gap:5px;margin-left:2px;padding-left:9px;font-size:8px}}
+    @media(max-width:360px){.opener-status{font-size:0;margin-left:auto}.opener-status i{width:7px;height:7px}}
+    @media(prefers-reduced-motion:reduce){.hero-opener,.hero-opener::after,.opener-mark span,.opener-status i,h1 em{animation:none!important}}
+  </style>
+  <style>
+    /* Сканирующий блик и пульс рамки на фото SecureSMS */
+    .sms-art .photo-stage{isolation:isolate;animation:secureFramePulse 5.2s ease-in-out infinite}
+    .sms-art .photo-stage::before{content:'';position:absolute;z-index:3;top:-35%;left:-8%;width:116%;height:28%;pointer-events:none;background:linear-gradient(180deg,transparent,rgba(53,230,255,.04) 22%,rgba(53,230,255,.28) 50%,rgba(255,255,255,.24) 54%,rgba(53,230,255,.06) 76%,transparent);filter:blur(8px);transform:translateY(-145%);animation:secureScan 7.5s cubic-bezier(.45,0,.55,1) 1.2s infinite;mix-blend-mode:screen}
+    .sms-art .fx-spark{filter:drop-shadow(0 0 7px rgba(53,230,255,.85))}
+    @keyframes secureScan{0%,12%{transform:translateY(-145%);opacity:0}22%{opacity:.9}72%{opacity:.75}88%,100%{transform:translateY(520%);opacity:0}}
+    @keyframes secureFramePulse{0%,100%{border-color:rgba(53,230,255,.28);box-shadow:0 30px 70px rgba(0,0,0,.65),0 0 35px rgba(53,230,255,.12)}50%{border-color:rgba(53,230,255,.7);box-shadow:0 30px 70px rgba(0,0,0,.65),0 0 58px rgba(53,230,255,.3)}}
+    @media(prefers-reduced-motion:reduce){.sms-art .photo-stage,.sms-art .photo-stage::before{animation:none!important}}
+  </style>
+  
+  <style>
+    /* Стеклянные поверхности по всему сайту */
+    .hero-card,.service,.project,.design-shot,.sms-feature,.collab-card,.review{position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(145deg,rgba(255,255,255,.075),rgba(255,255,255,.025) 46%,rgba(53,230,255,.035));border:1px solid rgba(255,255,255,.11);backdrop-filter:blur(16px) saturate(145%);-webkit-backdrop-filter:blur(16px) saturate(145%);box-shadow:inset 0 1px 0 rgba(255,255,255,.1),0 18px 42px rgba(0,0,0,.22)}
+    .hero-card{border-color:rgba(255,255,255,.2);box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 24px 58px rgba(0,0,0,.52),0 0 34px rgba(53,230,255,.08)}
+    .service::after,.project::after,.design-shot::after,.sms-feature::after,.collab-card::after,.review::after{content:'';position:absolute;z-index:0;inset:0;pointer-events:none;background:linear-gradient(125deg,rgba(255,255,255,.12),transparent 25%,transparent 68%,rgba(53,230,255,.07)),radial-gradient(circle at 92% 6%,rgba(53,230,255,.12),transparent 34%);opacity:.48;transition:opacity .45s ease}
+    .service>*,.project>*,.design-shot>*,.sms-feature>*,.collab-card>*,.review>*{position:relative;z-index:1}
+    .service,.project,.design-shot,.sms-feature,.collab-card,.review{transition:transform .4s cubic-bezier(.16,1,.3,1),border-color .4s,box-shadow .45s,background .4s}
+    .service:hover,.project:hover,.design-shot:hover,.sms-feature:hover,.collab-card:hover,.review:hover{transform:translateY(-5px);border-color:rgba(53,230,255,.42);background:linear-gradient(145deg,rgba(255,255,255,.105),rgba(255,255,255,.035) 48%,rgba(53,230,255,.065));box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 24px 52px rgba(0,0,0,.32),0 0 34px rgba(53,230,255,.1)}
+    .service:hover::after,.project:hover::after,.design-shot:hover::after,.sms-feature:hover::after,.collab-card:hover::after,.review:hover::after{opacity:.9}
+    .design-shot::before{z-index:2}
+    @media(prefers-reduced-motion:reduce){.service,.project,.design-shot,.sms-feature,.collab-card,.review{transition:none!important}}
+  </style>
+    <style>
+    /* Переливающийся текст и орбита в первом экране */
+    .hero h1 em{font-family:var(--sans);font-style:normal;font-weight:800;letter-spacing:inherit;color:#70b9df;-webkit-text-fill-color:#70b9df;-webkit-text-stroke:0;background:none;filter:none;text-shadow:0 0 9px rgba(112,185,223,.12);animation:none}
+    .hero h1 em .wi{color:inherit;-webkit-text-fill-color:currentColor;-webkit-text-stroke:0;background:none!important;text-shadow:inherit;animation:heroTextFromWhiteToBlue 1.35s ease-out both}
+    .hero h1 em .w:nth-of-type(2) .wi{animation-delay:.16s}
+    @keyframes heroTextFromWhiteToBlue{from{color:#f5fbff;text-shadow:0 0 16px rgba(245,251,255,.22)}to{color:#70b9df;text-shadow:0 0 8px rgba(112,185,223,.12)}}
+    .hero-orbit{position:absolute;inset:3% 2%;z-index:1;pointer-events:none}
+    .hero-orbit::before,.hero-orbit::after{content:'';position:absolute;border:1px solid rgba(53,230,255,.26);border-radius:50%;box-shadow:0 0 18px rgba(53,230,255,.08);}
+    .hero-orbit::before{inset:10% 1%;transform:rotate(-26deg);animation:heroOrbitSpin 24s linear infinite}
+    .hero-orbit::after{inset:-1% 16%;border-color:rgba(182,255,46,.2);transform:rotate(34deg);animation:heroOrbitSpin 32s linear infinite reverse}
+    .hero-orbit i{position:absolute;top:15%;left:18%;z-index:1;width:7px;height:7px;border-radius:50%;background:var(--cyan);box-shadow:0 0 14px 4px rgba(53,230,255,.58);animation:orbitLight 3s ease-in-out infinite}
+    .hero-orbit i:nth-child(2){top:auto;left:auto;right:13%;bottom:22%;width:5px;height:5px;background:var(--lime);box-shadow:0 0 14px 4px rgba(182,255,46,.48);animation-delay:-1.4s}
+    @keyframes heroOrbitSpin{to{rotate:334deg}}
+    @keyframes orbitLight{0%,100%{opacity:.42;scale:.7}50%{opacity:1;scale:1.35}}
+    @media(prefers-reduced-motion:reduce){.hero h1 em,.hero-orbit *{animation:none!important}}
+  </style>
+  <style>
+    /* Стеклянная бегущая лента */
+    .marquee{position:relative;isolation:isolate;background:rgba(190,198,210,.055);color:#c9ced6;border-top:1px solid rgba(220,225,232,.12);border-bottom:1px solid rgba(220,225,232,.1);box-shadow:inset 0 1px 0 rgba(255,255,255,.045),inset 0 -12px 28px rgba(190,198,210,.018);backdrop-filter:blur(18px) saturate(80%);-webkit-backdrop-filter:blur(18px) saturate(80%)}
+    .marquee::before{content:none}
+    .marquee-track{position:relative;z-index:1}
+    .marquee b{color:#aeb8c3;text-shadow:none}
+  </style>
 </head>
 <body>
   <header class="container top"><a class="logo" href="#top" aria-label="На главную">SN<i>✳</i></a><nav class="nav" aria-label="Основная навигация"><a href="#services">Услуги</a><a href="#projects">Работы</a><a href="#process">Как работаю</a><a href="#collab">Сотрудничество</a></nav><a class="top-cta" href="#contact">Обсудить проект ↗</a></header>
   <main id="top">
-    <section class="container hero"><div><div class="mono kicker">Дизайнер · разработчик · помощник</div><h1>Запись проще.<br><em>Бизнес лучше.</em></h1><p class="hero-text">Меня зовут Даниил. Уже 3 года занимаюсь дизайном и создаю Telegram-ботов и визуальный стиль, чтобы малому бизнесу было проще принимать записи и заказы, а клиентам — удобно выбирать и покупать.</p><div class="hero-bottom"><a class="button" href="#projects">Посмотреть работы <span>↘</span></a><a class="plain-link" href="#contact">Есть идея? Обсудим</a></div></div><div class="hero-art"><div class="blob"></div><div class="hero-card"><header><span class="lm"><i class="li">TELEGRAM · ЗАПИСЬ</i></span><span class="lm"><i class="li">01</i></span></header><div class="avatar">✳</div><h3 class="hero-title">Студия «Лера»</h3><p class="hero-sub"><span class="lm"><i class="li">Запись на маникюр в пару кликов</i></span></p></div><div class="circle">ПРОСТО<br>И УДОБНО<br>✳</div><div class="plus">+</div></div></section>
+    <section class="container hero"><div><div class="hero-opener" aria-label="Даниил, дизайнер и разработчик"><span class="opener-mark">S<span>✳</span></span><div class="opener-copy"><span>ПОРТФОЛИО · 2026</span><strong>Даниил / sandlyx</strong></div><span class="opener-status"><i></i>Открыт к проектам</span></div><div class="mono kicker">Дизайнер · разработчик · помощник</div><h1>Запись проще.<br><em>Бизнес лучше.</em></h1><p class="hero-text">Меня зовут Даниил. Уже 3 года занимаюсь дизайном и создаю Telegram-ботов и визуальный стиль, чтобы малому бизнесу было проще принимать записи и заказы, а клиентам — удобно выбирать и покупать.</p><div class="hero-bottom"><a class="button" href="#projects">Посмотреть работы <span>↘</span></a><a class="plain-link" href="#contact">Есть идея? Обсудим</a></div></div><div class="hero-art"><div class="blob"></div><div class="hero-orbit" aria-hidden="true"><i></i><i></i></div><div class="hero-card"><header><span class="lm"><i class="li">TELEGRAM · ЗАПИСЬ</i></span><span class="lm"><i class="li">01</i></span></header><div class="avatar">✳</div><h3 class="hero-title">Студия «Лера»</h3><p class="hero-sub"><span class="lm"><i class="li">Запись на маникюр в пару кликов</i></span></p></div><div class="circle">ПРОСТО<br>И УДОБНО<br>✳</div><div class="plus">+</div></div></section>
     <div class="marquee" aria-hidden="true"><div class="marquee-track">запись онлайн <b>✳</b> выбор услуг <b>✳</b> свободное время <b>✳</b> заказы без потерь <b>✳</b> запись онлайн <b>✳</b> выбор услуг <b>✳</b> свободное время <b>✳</b> заказы без потерь <b>✳</b></div></div>
     <section class="section" id="services"><div class="container"><div class="section-label"><span>01 / Чем помогу</span><p>Профессиональная подача и удобный сервис — без лишней сложности.</p></div><h2 class="section-title">Инструменты, чтобы бизнесу <em>расти.</em></h2><div class="services"><article class="service"><span class="num">01 / Telegram</span><span class="symbol">↗</span><h3>Боты для записи</h3><p>Клиент выбирает услугу, свободное время и получает подтверждение. Вам приходят готовые заявки.</p></article><article class="service"><span class="num">02 / Заказы</span><span class="symbol">✳</span><h3>Боты для продаж</h3><p>Понятный каталог товаров или услуг, оформление заявки и уведомление о заказе — всё в Telegram.</p></article><article class="service"><span class="num">03 / Дизайн</span><span class="symbol">◌</span><h3>Дизайн для бизнеса</h3><p>Аккуратные прайсы, аватарки и визуальные материалы, с которыми бизнес вызывает доверие.</p></article><article class="service"><span class="num">04 / Запуск</span><span class="symbol">→</span><h3>Быстрый старт</h3><p>Разберёмся, что нужно именно вам, соберём всё необходимое и запустим сервис.</p></article></div></div></section>
     <section class="section projects" id="projects"><div class="container"><div class="section-label"><span>02 / Мои работы</span><p>Примеры того, как запись и заказы могут выглядеть для ваших клиентов.</p></div><h2 class="section-title">Не просто бот.<br><em>Удобный сервис.</em></h2><div class="design-gallery"><figure class="design-shot"><img src="images/design-1.jpg" alt="Прайс и фирменный стиль LiNails Studio" loading="lazy"><figcaption>Прайс для бьюти-мастера <span>01 / Прайс</span></figcaption></figure><figure class="design-shot"><img src="images/design-2.jpg" alt="Рекламный баннер для записи на наращивание ногтей" loading="lazy"><figcaption>Баннер для записи <span>02 / Баннер</span></figcaption></figure><figure class="design-shot"><img src="images/design-3.jpg" alt="Прайс-дизайн для салона красоты LizNails" loading="lazy"><figcaption>Прайс салона красоты <span>03 / Прайс</span></figcaption></figure></div><div class="project-grid"><article class="project"><div class="project-top"><span>01 / Lera Nail</span><span>Запись</span></div><div class="visual"><img src="images/lera-nail.jpg" alt="Telegram-бот Nail Studio: выбор мастера и времени для записи на наращивание ногтей" loading="lazy"></div><div><h3>Запись на маникюр без переписки.</h3><p>Услуги, свободное время и подтверждение записи — в одном понятном диалоге.</p></div></article><article class="project"><div class="project-top"><span>02 / Barber Point</span><span>Барбершоп</span></div><div class="visual"><img src="images/barber-point.jpg" alt="Telegram-бот записи для барбершопа Barber Point: выбор мастера, услуги и времени" loading="lazy"></div><div><h3>Выбрать мастера и время.</h3><p>Клиент видит услуги и выбирает подходящее окно, а владелец получает заявку в Telegram.</p></div></article><article class="project"><div class="project-top"><span>03 / Face Room</span><span>Календарь</span></div><div class="visual glow"><img src="images/face-room.jpg" alt="Календарь свободного времени Face Room: запись без ожидания ответа" loading="lazy"></div><div><h3>Нужное время — сразу на виду.</h3><p>Понятный выбор даты и свободных окон помогает записаться без ожидания ответа.</p></div></article><article class="project"><div class="project-top"><span>04 / Sweet Box</span><span>Заказы</span></div><div class="visual"><img src="images/sweet-box.jpg" alt="Telegram-бот для заказа десертов Sweet Box" loading="lazy"></div><div><h3>Заказ десертов в пару шагов.</h3><p>Каталог, выбор набора и оформление заявки — всё доступно прямо в Telegram.</p></div></article></div></div></section>
@@ -49,7 +122,7 @@
         <div class="sms-grid">
           <div class="sms-art">
             <div class="sms-glow" aria-hidden="true"></div>
-            <img src="images/seccuresms.png" alt="SecureSMS — Telegram-бот, который видит удалённые сообщения и голосовые" loading="lazy">
+            <img src="images/securesms-new.jpg" alt="SecureSMS — бот для сохранения исчезающих фотографий в Telegram" loading="lazy">
             <span class="sms-tag">Telegram · бот</span>
           </div>
           <div class="sms-info">
@@ -57,7 +130,7 @@
             <h2 class="sms-title">Secure<em>SMS</em></h2>
             <p class="sms-lead">Бот, который видит удалённые сообщения и голосовые — то, что обычно исчезает без следа. Добавляется в чат и работает в группах.</p>
             <div class="sms-features">
-              <article class="sms-feature"><span>01</span><strong>Удалённые сообщения</strong><p>Показывает текст, который собеседник уже удалил.</p></article>
+              <article class="sms-feature"><span>01</span><strong>Удалённые сообщения</strong><p>Сохраняет удалённые сообщения, включая одноразовые.</p></article>
               <article class="sms-feature"><span>02</span><strong>Голосовые (ГС)</strong><p>Сохраняет голосовые, даже если их удалили.</p></article>
               <article class="sms-feature"><span>03</span><strong>Работа в группах</strong><p>Бота можно добавить в групповой чат.</p></article>
               <article class="sms-feature"><span>04</span><strong>Приватность</strong><p>Понятная политика конфиденциальности.</p></article>
@@ -962,5 +1035,7 @@
     }
   })();
   </script>
+
+
 </body>
 </html>
